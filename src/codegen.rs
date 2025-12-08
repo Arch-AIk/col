@@ -2,8 +2,8 @@ use inkwell::context::Context;
 use inkwell::types::*;
 use std::collections::HashMap;
 
+pub mod aot;
 pub mod ir_generator;
-pub mod jit;
 
 /// Type mapping table for converting language types to LLVM types
 pub struct TypeMapping<'ctx> {

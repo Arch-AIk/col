@@ -26,6 +26,8 @@ pub enum IRGenError {
 pub type IRGenResult<T> = Result<T, IRGenError>;
 
 /// IR Generator that implements the Visitor pattern to generate LLVM IR
+pub const ENTRY_FUNCTION_NAME: &str = "col_program_entry";
+
 pub struct IRGenerator<'ctx> {
     pub context: &'ctx Context,
     pub module: Module<'ctx>,
@@ -85,7 +87,7 @@ impl<'ctx> Visitor<IRGenResult<BasicValueEnum<'ctx>>> for IRGenerator<'ctx> {
         // Create a main function to hold global statements
         let return_type = self.type_mapping.get_number_type();
         let fn_type = return_type.fn_type(&[], false);
-        let main_function = self.module.add_function("main", fn_type, None);
+        let main_function = self.module.add_function(ENTRY_FUNCTION_NAME, fn_type, None);
         self.enter_function(main_function);
 
         let mut _last_value = self.gen_number_const(0.0).into();
